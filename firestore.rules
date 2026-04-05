@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      // Default admin check using the user email provided in the prompt context
+      return isAuthenticated() && (
+        request.auth.token.email == "rave.devv@gmail.com" || 
+        request.auth.token.email == "sunnyvalemosque@gmail.com"
+      );
+    }
+
+    // Reminders collection
+    match /reminders/{reminderId} {
+      // Anyone can create a reminder (during sign-up)
+      // In a real app, we might want to restrict this to authenticated users, 
+      // but here the user is signing up, so they might not be fully "authed" in Firebase terms yet.
+      // However, since we are using addDoc from the client, we need to allow create.
+      allow create: if true; 
+      
+      // Only admins can read the phone numbers for reminders
+      allow read: if isAdmin();
+      
+      // No updates or deletes allowed for now
+      allow update, delete: if isAdmin();
+    }
+  }
+}

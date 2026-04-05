@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "Reminder": {
+      "title": "Reminder",
+      "description": "User phone number for reminders",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "name": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "phone", "name"]
+    }
+  },
+  "firestore": {
+    "/reminders/{reminderId}": {
+      "schema": "Reminder",
+      "description": "Collection of user phone numbers for reminders"
+    }
+  }
+}
